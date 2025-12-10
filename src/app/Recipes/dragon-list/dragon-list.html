@@ -1,0 +1,18 @@
+<h1>Personajes Dragon Ball</h1>
+
+<div class="Character-list-container">
+  <div class="Character-card" *ngFor="let character of characters">
+    <img [src]="character.image" [alt]="character.name" class="Character-image" />
+
+    <h2 class="Character-name">{{ character.name }}</h2>
+    <p class="Character-race"><strong>Raza:</strong> {{ character.race }}</p>
+    <p class="Character-gender"><strong>Género:</strong> {{ character.gender }}</p>
+    <p class="Character-ki"><strong>Ki:</strong> {{ character.ki }}</p>
+    <p class="Character-maxKi"><strong>Max Ki:</strong> {{ character.maxKi }}</p>
+    <p class="Character-affiliation"><strong>Afiliación:</strong> {{ character.affiliation }}</p>
+
+    <button (click)="navigateToDetail(character.id)">
+      Ver detalle
+    </button>
+  </div>
+</div>

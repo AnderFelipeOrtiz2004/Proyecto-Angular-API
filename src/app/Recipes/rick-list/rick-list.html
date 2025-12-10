@@ -1,0 +1,15 @@
+<h1>Personajes de Rick y Morty</h1>
+
+<div class="Character-list-container">
+  <div class="Character-card" *ngFor="let character of characters">
+    <img [src]="character.image" [alt]="character.name" class="Character-image" />
+    <h2 class="Character-name">{{ character.name }}</h2>
+    <p class="Character-status">Status: {{ character.status }}</p>
+    <p class="Character-species">Species: {{ character.species }}</p>
+    <p class="Character-location">Location: {{ character.location.name }}</p>
+
+    <button (click)="navigateToDetail(character.id)">
+  Ver detalle
+</button>
+  </div>
+</div>

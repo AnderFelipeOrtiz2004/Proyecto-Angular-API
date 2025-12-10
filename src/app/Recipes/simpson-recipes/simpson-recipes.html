@@ -1,0 +1,11 @@
+<div class="Card-Container" *ngIf="character">
+  <h1>{{ character.name }}</h1>
+
+  <p><strong>Edad:</strong> {{ character.age || 'Desconocida' }}</p>
+  <p><strong>Fecha de nacimiento:</strong> {{ character.birthdate || 'No disponible' }}</p>
+  <p><strong>Género:</strong> {{ character.gender || 'No especificado' }}</p>
+  <p><strong>Ocupación:</strong> {{ character.occupation || 'No disponible' }}</p>
+  <p><strong>Status:</strong> {{ character.status || 'Desconocido' }}</p>
+
+  <button (click)="navigateToList()">Volver</button>
+</div>

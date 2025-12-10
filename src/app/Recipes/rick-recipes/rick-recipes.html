@@ -1,0 +1,14 @@
+<div class="Card-Container">
+  
+
+<div *ngIf="character">
+  <h1>{{ character.name }}</h1>
+  <img [src]="character.image" [alt]="character.name" />
+  <p>Status: {{ character.status }}</p>
+  <p>Species: {{ character.species }}</p>
+  <p>Location: {{ character.location.name }}</p>
+   <p>Origin: {{ character.origin.name }}</p>
+
+   <button (click)="navigateToList()">Volver</button>
+</div>
+</div>

@@ -1,0 +1,17 @@
+<h1>Personajes de Los Simpsons</h1>
+
+<div class="Character-list-container">
+  <div class="Character-card" *ngFor="let character of characters">
+    <h2 class="Character-name Character-title">{{ character.name }}</h2>
+
+    <p class="Character-occupation">
+      <strong>Ocupación:</strong> {{ character.occupation || 'No disponible' }}
+    </p>
+
+    <p class="Character-status">
+      <strong>Estado:</strong> {{ character.status || 'Desconocido' }}
+    </p>
+
+    <button (click)="navigateToDetail(character.id)">Ver detalle</button>
+  </div>
+</div>
