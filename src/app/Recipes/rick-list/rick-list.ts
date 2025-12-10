@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
@@ -19,13 +19,15 @@ export class RickList implements OnInit {
 
   constructor(
     private _rickApiService: RickApiServices,
-    private _router: Router
+    private _router: Router,
+    private _cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit() {
     this._rickApiService.getCharacters().subscribe((recibeResponse: CharacterResponse) => {
       this.characters = recibeResponse.results;
       this.totalCount = recibeResponse.info.count;
+      this._cdr.markForCheck();
     });
   }
 

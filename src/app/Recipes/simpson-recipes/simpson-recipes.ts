@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SimpsonsCharacter } from '@app/Models/Simpson/character.model';
@@ -17,7 +17,8 @@ export class SimpsonRecipes implements OnInit {
 
   constructor(
     private _simpsonsApiService: SimpsonsApiService,
-    private _activatedRoute: ActivatedRoute
+    private _activatedRoute: ActivatedRoute,
+    private _cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -28,6 +29,7 @@ export class SimpsonRecipes implements OnInit {
           .getCharacterById(+id)
           .subscribe((response: SimpsonsCharacter) => {
             this.character = response;
+            this._cdr.markForCheck();
           });
       }
     });

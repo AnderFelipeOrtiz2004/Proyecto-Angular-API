@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { CharacterDetail } from '../../Models/Rick/character.model';
@@ -17,7 +17,8 @@ export class RickRecipes implements OnInit {
 
   constructor(
     private _rickApiService: RickApiServices,
-    private _activatedRoute: ActivatedRoute
+    private _activatedRoute: ActivatedRoute,
+    private _cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit() {
@@ -26,6 +27,7 @@ export class RickRecipes implements OnInit {
       if (id) {
         this._rickApiService.getCharacterById(+id).subscribe((response: CharacterDetail) => {
           this.character = response;
+          this._cdr.markForCheck();
         });
       }
     });

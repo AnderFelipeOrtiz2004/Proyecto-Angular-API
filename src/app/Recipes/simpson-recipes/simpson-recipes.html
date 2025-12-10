@@ -1,6 +1,8 @@
 <div class="Card-Container" *ngIf="character">
   <h1>{{ character.name }}</h1>
-
+  <div class="image-character">
+  <img src="https://cdn.thesimpsonsapi.com/500{{ character.portrait_path }}" />
+  </div>
   <p><strong>Edad:</strong> {{ character.age || 'Desconocida' }}</p>
   <p><strong>Fecha de nacimiento:</strong> {{ character.birthdate || 'No disponible' }}</p>
   <p><strong>Género:</strong> {{ character.gender || 'No especificado' }}</p>

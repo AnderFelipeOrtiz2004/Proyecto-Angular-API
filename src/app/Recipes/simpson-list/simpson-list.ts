@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
@@ -19,17 +19,20 @@ export class SimpsonList implements OnInit {
 
   constructor(
     private _simpsonsApiService: SimpsonsApiService,
-    private _router: Router
+    private _router: Router,
+    private _cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
     this._simpsonsApiService.getCharacters().subscribe((response: SimpsonsCharacterResponse) => {
       this.characters = response.results;
       this.totalCount = response.count;
+      this._cdr.markForCheck();
     });
   }
 
   navigateToDetail(characterId: number): void {
     this._router.navigate(['/simpson-recipes', characterId]);
   }
+
 }

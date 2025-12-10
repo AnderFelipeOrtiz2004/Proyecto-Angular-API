@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
@@ -19,13 +19,15 @@ export class DragonList implements OnInit {
 
   constructor(
     private _dragonApiService: DragonBallApiServices, 
-    private _router: Router
+    private _router: Router,
+    private _cdr:ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
     this._dragonApiService.getCharacters().subscribe((response: DragonBallCharacterResponse) => {
       this.characters = response.items;
       this.totalCount = response.meta?.totalItems ?? 0;
+      this._cdr.markForCheck();
     });
   }
 

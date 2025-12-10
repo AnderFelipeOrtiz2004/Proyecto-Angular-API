@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
@@ -19,7 +19,8 @@ export class DragonRecipes implements OnInit {
 
   constructor(
     private _dragonBallApiService: DragonBallApiServices,
-    private _activatedRoute: ActivatedRoute
+    private _activatedRoute: ActivatedRoute,
+    private _cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -30,6 +31,7 @@ export class DragonRecipes implements OnInit {
           .getCharacterById(+id)
           .subscribe((response: DragonBallCharacter) => {
             this.character = response;
+            this._cdr.markForCheck();
           });
       }
     });
